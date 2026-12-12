@@ -8,12 +8,13 @@ Para validar os fluxos da aplicação após alterações, consulte o [Procedimen
 
 | Área | Responsabilidade | Ponto de entrada |
 | --- | --- | --- |
-| Inicialização | Inicializa a interface Flet, registra o seletor de arquivos, configura o tema e restaura a sessão. | [main.py](../main.py) |
+| Inicialização | O comando padrão inicia a aplicação web; a opção `--flet` abre as telas internas Flet, restaura a sessão e registra o seletor de arquivos. | [main.py](../main.py) |
+| Interface web pública | As páginas de início, indicadores e desenvolvedores usam HTML, CSS e JavaScript servidos pela aplicação FastAPI. A migração das demais telas é gradual. | [Início](../app/web/index.html), [indicadores](../app/web/indicadores.html), [desenvolvedores](../app/web/desenvolvedores.html) |
 | Navegação e sessão | Associa rotas a telas e mantém o estado da sessão do Firebase Authentication. | [Roteador](../components/core/router/router.py) e [estado de autenticação](../components/core/auth/auth_state.py) |
 | Telas | Os módulos em `models/` organizam a interface por funcionalidade. Componentes compartilhados ficam em `components/`. | [Cursos](../models/cursos/cursos.py), [configurações](../models/configuracoes/configuracoes.py), [formulário](../models/formulario/formulario.py) e [relatórios](../models/relatorios/relatorios.py) |
 | Serviços da aplicação | Contêm operações sobre avaliações e indicadores e consolidam dados para relatórios. | [Avaliações](../utils/services/avaliacoes/avaliacoes_service.py), [indicadores](../utils/services/indicadores/indicadores_repository.py) e [relatórios](../utils/services/relatorio/relatorio_service.py) |
 | Acesso a dados | Configura o cliente Firestore do aplicativo e concentra consultas de cursos e do catálogo institucional. Alguns serviços em `utils/services/` também usam o cliente diretamente. | [Cliente Firestore](../database/services/firebase_config.py), [cursos](../database/services/cursos/firestore_courses.py) e [instituições](../database/services/institutions/institutions_service.py) |
-| API HTTP | Expõe rotas FastAPI para avaliações e evidências, com configuração própria do Firebase. | [Aplicação ASGI](../app/api/__init__.py) e [configuração da API](../app/api/config.py) |
+| API HTTP | Serve a landing page na raiz e expõe rotas FastAPI para avaliações e evidências, com configuração própria do Firebase. | [Aplicação ASGI](../app/api/__init__.py) e [configuração da API](../app/api/config.py) |
 
 ## Fluxo de armazenamento pelo formulário
 

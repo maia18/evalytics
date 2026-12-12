@@ -2,7 +2,7 @@
 
 O Evalytics auxilia os cursos superiores na análise de seu desempenho institucional, permitindo gerenciar cursos, organizar indicadores por eixo, registrar avaliações e evidências e gerar relatórios para apoiar a tomada de decisões.
 
-A interface utiliza Python e Flet. A aplicação utiliza o Firebase Authentication para autenticação e o Cloud Firestore para armazenamento de dados. O repositório inclui uma API desenvolvida com FastAPI para avaliações e evidências.
+A interface das áreas internas utiliza Python e Flet. A landing page pública está sendo migrada gradualmente para HTML, CSS e JavaScript e é servida pela aplicação FastAPI. A aplicação utiliza Firebase Authentication e Cloud Firestore para autenticação e armazenamento de dados. A API FastAPI também fornece operações para avaliações e evidências.
 
 Os procedimentos de avaliação e exportação de resultados estão no [Guia de uso](docs/guia-de-uso.md). A estrutura do projeto e os fluxos de armazenamento estão descritos no [Mapa técnico](docs/mapa-tecnico.md).
 
@@ -21,7 +21,7 @@ python -m venv venv
 .\venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
-O arquivo `requirements.txt` inclui dependências específicas do Windows. Este procedimento descreve a execução da aplicação Flet.
+O arquivo `requirements.txt` inclui dependências específicas do Windows. O comando principal inicia a aplicação web; a versão Flet pode ser aberta com a opção `--flet`.
 
 ### 2. Configuração do Firebase de desenvolvimento
 
@@ -49,15 +49,25 @@ Solicite à equipe a chave de API da aplicação Firebase e o arquivo JSON da co
 
 O Git ignora os três arquivos locais. Mantenha a chave de API no `.env` e o JSON da conta de serviço fora do controle de versão.
 
-### 3. Inicialização e autenticação
+### 3. Inicialização web
 
-Execute o comando a seguir na raiz do projeto.
+Execute o comando a seguir na raiz do projeto. O navegador abrirá a landing page em `http://127.0.0.1:8000/`.
 
 ```powershell
 .\venv\Scripts\python.exe main.py
 ```
 
-Na tela de login, informe o e-mail e a senha de uma conta do projeto Firebase de desenvolvimento. Para criar uma conta, selecione **Cadastre-se**. Após a autenticação, abra a tela de cursos ou de indicadores e verifique se os dados de desenvolvimento são carregados pelo Firestore.
+As telas internas ainda estão no Flet nesta etapa da migração. Para abri-las, execute `\.\venv\Scripts\python.exe main.py --flet`. Na tela de login, informe o e-mail e a senha de uma conta do projeto Firebase de desenvolvimento ou selecione **Cadastre-se**.
+
+### 4. Execução da API sem a interface web
+
+Se preferir iniciar a API diretamente, sem abrir o navegador, execute:
+
+```powershell
+.\venv\Scripts\python.exe -m uvicorn app.api:app --reload
+```
+
+Os arquivos da interface estão em `app/web/`. As páginas públicas `/indicadores` e `/desenvolvedores` usam o catálogo institucional e a lista oficial da equipe. As telas internas continuam disponíveis pela aplicação Flet enquanto a migração gradual avança.
 
 ## Diagnóstico da instalação
 

@@ -1,0 +1,1 @@
+.site-nav .nav-links a[aria-current="page"]::after,.page-nav a[aria-current="page"]::after{left:50%;right:auto;bottom:-4px;width:36px;height:2px;transform:translateX(-50%)}

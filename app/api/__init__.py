@@ -4,7 +4,12 @@ O objeto ``app`` continua exposto em ``app.api`` para manter compatibilidade
 com comandos ASGI como ``uvicorn app.api:app``.
 """
 
+from pathlib import Path
+
 from fastapi import FastAPI
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
+from database.indicadores import INDICADORES
 
 from .routes.evaluations import router as evaluations_router
 from .routes.evidence import router as evidence_router
@@ -25,6 +30,61 @@ app = FastAPI(
         "de evidências do Evalytics."
     ),
 )
+
+WEB_DIR = Path(__file__).resolve().parents[1] / "web"
+app.mount("/static", StaticFiles(directory=WEB_DIR / "static"), name="static")
+app.mount(
+    "/assets",
+    StaticFiles(directory=WEB_DIR.parents[1] / "assets"),
+    name="assets",
+)
+
+
+@app.get("/", include_in_schema=False)
+def landing_page():
+    """Serve a interface web pública durante a migração gradual do Flet."""
+    return FileResponse(WEB_DIR / "index.html")
+
+
+@app.get("/favicon.ico", include_in_schema=False)
+def favicon():
+    """Serve o ícone original também no caminho padrão esperado pelos browsers."""
+    return FileResponse(
+        WEB_DIR.parents[1] / "assets" / "imgs" / "logo.ico",
+        media_type="image/vnd.microsoft.icon",
+    )
+
+
+@app.get("/favicon.png", include_in_schema=False)
+def favicon_png():
+    """Serve o logo original em PNG para navegadores com suporte mais amplo."""
+    return FileResponse(
+        WEB_DIR.parents[1] / "assets" / "imgs" / "logo.png",
+        media_type="image/png",
+    )
+
+
+@app.get("/indicadores", include_in_schema=False)
+def indicadores_page():
+    return FileResponse(WEB_DIR / "indicadores.html")
+
+
+@app.get("/desenvolvedores", include_in_schema=False)
+def developers_page():
+    return FileResponse(WEB_DIR / "desenvolvedores.html")
+
+
+@app.get("/api/catalogo-indicadores", include_in_schema=False)
+def catalogo_indicadores():
+    return INDICADORES
+
+
+@app.get("/api/desenvolvedores", include_in_schema=False)
+def catalogo_desenvolvedores():
+    return FileResponse(
+        WEB_DIR.parents[1] / "components" / "landing" / "data" / "desenvolvedores.json",
+        media_type="application/json",
+    )
 
 app.include_router(evaluations_router)
 app.include_router(evidence_router)

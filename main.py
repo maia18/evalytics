@@ -1,4 +1,7 @@
+import argparse
 import logging
+import threading
+import webbrowser
 import flet as ft
 
 logger = logging.getLogger(__name__)
@@ -73,8 +76,18 @@ async def main(page: ft.Page) -> None:
 
 if __name__ == "__main__":
     logging.basicConfig(level=logging.INFO)
+    parser = argparse.ArgumentParser(description="Inicia o Evalytics.")
+    parser.add_argument("--flet", action="store_true", help="Abre a versão Flet.")
+    parser.add_argument("--host", default="127.0.0.1", help="Endereço do servidor web.")
+    parser.add_argument("--port", type=int, default=8000, help="Porta do servidor web.")
+    args = parser.parse_args()
 
-    ft.run(
-        main,
-        assets_dir="assets",
-    )
+    if args.flet:
+        ft.run(main, assets_dir="assets")
+    else:
+        import uvicorn
+
+        url = f"http://{args.host}:{args.port}/"
+        logger.info("Iniciando a versão web em %s", url)
+        threading.Timer(1.0, webbrowser.open, args=(url,)).start()
+        uvicorn.run("app.api:app", host=args.host, port=args.port)

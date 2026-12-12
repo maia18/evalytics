@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f8f7fc" />
+    <meta name="description" content="Organize avaliações institucionais por curso, semestre e eixo com o Evalytics." />
+    <title>Evalytics</title>
+    <link rel="icon" type="image/png" href="/favicon.png?v=3" />
+    <link rel="stylesheet" href="/static/css/site.css" />
+    <link rel="stylesheet" href="/static/css/dark-theme.css" />
+    <link rel="stylesheet" href="/static/css/original-layout.css" />
+    <link rel="stylesheet" href="/static/css/header-layout.css?v=3" />
+    <link rel="stylesheet" href="/static/css/nav-active.css?v=5" />
+    <script src="/static/js/site.js?v=2" defer></script>
+  <link rel="stylesheet" href="/static/css/nav-state.css?v=1"></head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#inicio" aria-label="Evalytics, início">evalytics<span class="brand-underscore">_</span></a>
+      <button class="menu-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="site-nav">☰</button>
+      <nav class="site-nav" id="site-nav" aria-label="Navegação principal">
+        <div class="nav-links">
+          <a href="#recursos">Recursos</a>
+          <a href="#sobre">Sobre</a>
+          <a href="/indicadores">Indicadores</a>
+          <a href="/desenvolvedores">Desenvolvedores</a>
+        </div>
+        <div class="nav-actions">
+          <a class="button button-small button-outline" href="/login">Login</a>
+          <a class="button button-small button-primary" href="/cadastro">Cadastrar-se</a>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero section-wrap" id="inicio">
+        <div class="hero-copy">
+          <div class="eyebrow"><span></span> AVALIAÇÃO INSTITUCIONAL · EVALYTICS</div>
+          <h1>Avaliações institucionais organizadas por curso e eixo.</h1>
+          <p>Organize avaliações por curso, semestre e eixo. Consulte os resultados no dashboard e exporte relatórios em PDF ou dados em CSV.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="/login">Acessar plataforma</a>
+            <a class="button button-outline" href="#recursos">Ver recursos</a>
+          </div>
+        </div>
+        <div class="preview-grid" id="recursos" aria-label="Prévia ilustrativa dos recursos do Evalytics">
+          <article class="preview-side"><a class="preview-pill" href="#recursos-detalhes">↗ &nbsp;Ver recursos</a><div><strong class="axis-count">3</strong><h2>eixos avaliativos</h2><p>Consulte os resultados por dimensão da avaliação institucional.</p></div></article>
+          <article class="preview-results"><header><span class="bolt">ϟ</span><div><h2>Painel de resultados</h2><p>Avaliação institucional</p></div><span class="preview-tag"><i></i> PRÉVIA ILUSTRATIVA</span></header><div class="preview-window"><div class="window-bar"><span>● ● ●</span><small>app.evalytics</small></div><div class="window-content"><h3>Médias por eixo</h3><div class="axis-bars"><div><span>Eixo 1</span><i><b style="width:72%"></b></i><strong>3,6</strong></div><div><span>Eixo 2</span><i><b style="width:84%"></b></i><strong>4,2</strong></div><div><span>Eixo 3</span><i><b style="width:64%"></b></i><strong>3,2</strong></div></div></div></div><div class="results-foot"><span>Dashboard institucional</span><span>↗</span></div></article>
+          <article class="preview-side preview-all"><div><h2>Tudo em um só lugar</h2><p>Avaliações, cursos e análise de resultados.</p></div><div class="preview-icons"><span>▤</span><span>⌁</span><span>▦</span></div><div class="preview-labels"><span>Avaliações</span><span>Cursos</span><span>Dados</span></div></article>
+        </div>
+      </section>
+      <section class="trust-strip" aria-label="Benefícios"><div><b>01</b> Organização por curso</div><div><b>02</b> Indicadores por eixo</div><div><b>03</b> Evidências rastreáveis</div><div><b>04</b> Relatórios para decisão</div></section>
+
+      <section class="content-section section-wrap" id="recursos">
+        <div class="section-heading"><div class="eyebrow">UMA ROTINA MAIS CLARA</div><h2>Da avaliação à ação,<br /><span>com contexto em cada etapa.</span></h2><p>Uma visão integrada para acompanhar o desempenho institucional e apoiar o planejamento dos cursos.</p></div>
+        <div class="feature-grid">
+          <article class="feature-card"><span class="feature-icon purple">▦</span><h3>Avaliações estruturadas</h3><p>Registre respostas e justificativas organizadas por indicador e eixo.</p><a href="/indicadores">Explorar indicadores <span>→</span></a></article>
+          <article class="feature-card"><span class="feature-icon blue">⌁</span><h3>Evidências vinculadas</h3><p>Associe documentos às respostas para dar contexto aos resultados.</p><a href="#como-funciona">Ver como funciona <span>→</span></a></article>
+          <article class="feature-card"><span class="feature-icon green">▤</span><h3>Relatórios prontos</h3><p>Consulte painéis e exporte informações para compartilhar com a equipe.</p><a href="/login">Acessar plataforma <span>→</span></a></article>
+        </div>
+      </section>
+
+      <section class="workflow" id="como-funciona"><div class="section-wrap workflow-inner"><div><div class="eyebrow">UM FLUXO CONECTADO</div><h2>Informação que acompanha<br />todo o ciclo de avaliação.</h2><p>Centralize o registro, a leitura dos resultados e a preparação de relatórios no mesmo espaço.</p><a class="text-link" href="/login">Comece pela plataforma <span>→</span></a></div><ol class="steps"><li><span>1</span><div><b>Organize</b><p>Cadastre cursos e consulte os indicadores por eixo.</p></div></li><li><span>2</span><div><b>Avalie</b><p>Registre respostas, justificativas e evidências.</p></div></li><li><span>3</span><div><b>Acompanhe</b><p>Compare resultados e prepare relatórios para a equipe.</p></div></li></ol></div></section>
+
+      <section class="about section-wrap" id="sobre"><div class="about-mark"><span>e.</span><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div></div><div><div class="eyebrow">SOBRE O EVALYTICS</div><h2>Uma plataforma para apoiar a melhoria contínua.</h2><p>O Evalytics auxilia cursos superiores na análise de seu desempenho institucional, reunindo indicadores, avaliações e evidências para apoiar decisões fundamentadas.</p><a class="text-link" href="/desenvolvedores">Conheça a equipe <span>→</span></a></div></section>
+
+      <section class="closing-cta"><div class="section-wrap closing-inner"><div><div class="eyebrow">SEU PRÓXIMO CICLO COMEÇA AQUI</div><h2>Mais clareza para avaliar.<br /><span>Mais contexto para decidir.</span></h2></div><a class="button button-light" href="/login">Acessar plataforma <span>→</span></a></div></section>
+    </main>
+
+    <footer class="site-footer"><div class="footer-main"><a class="brand" href="#inicio">evalytics<span class="brand-underscore">_</span></a><p>Avaliação institucional orientada por dados.</p><nav aria-label="Navegação do rodapé"><a href="#recursos">Recursos</a><a href="/indicadores">Indicadores</a><a href="/desenvolvedores">Desenvolvedores</a><a href="/login">Entrar</a></nav></div><div class="footer-bottom"><span>© <span id="year"></span> Evalytics</span><span>Feito para apoiar a melhoria contínua no ensino superior.</span></div></footer>
+  </body>
+</html>
+
+
+
+
+
+
