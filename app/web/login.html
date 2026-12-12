@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0d0b14" />
+  <title>Entrar | Evalytics</title>
+  <link rel="icon" type="image/png" href="/favicon.png?v=3" />
+  <link rel="stylesheet" href="/static/css/site.css" />
+  <link rel="stylesheet" href="/static/css/dark-theme.css" />
+  <link rel="stylesheet" href="/static/css/login.css?v=1" />
+  <script src="/static/js/login.js?v=1" defer></script>
+</head>
+<body class="login-page">
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="Evalytics, início">evalytics<span style="color:#8a68ff">_</span></a>
+    <a class="button button-small button-outline" href="/">Voltar ao início</a>
+  </header>
+  <main class="auth-layout">
+    <section class="auth-card" aria-labelledby="auth-title">
+      <div class="auth-heading"><h2 id="auth-title">Bem-vindo de volta</h2><p class="auth-subtitle">Acesse o Evalytics para gerenciar as avaliações institucionais.</p></div>
+      <form id="auth-form" novalidate>
+        <label id="name-field" class="form-field" hidden>Nome completo<input id="name" name="name" autocomplete="name" placeholder="Seu nome" /></label>
+        <label class="form-field">E-mail<input id="email" name="email" type="email" autocomplete="email" required placeholder="voce@instituicao.edu.br" /></label>
+        <label class="form-field">Senha<span class="password-input"><input id="password" name="password" type="password" autocomplete="current-password" minlength="6" required placeholder="Digite sua senha" /><button id="toggle-password" type="button" aria-label="Mostrar senha"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="eye-open" d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z"/><circle class="eye-open" cx="12" cy="12" r="2.8"/><path class="eye-closed" d="m3 3 18 18M10.6 6.2A10.8 10.8 0 0 1 12 6c6.1 0 9.5 6 9.5 6a15 15 0 0 1-3 3.6M6.1 6.1C3.8 7.7 2.5 12 2.5 12s3.4 6 9.5 6c1.2 0 2.3-.3 3.3-.7"/></svg></button></span></label>
+        <div id="login-options" class="login-options"><label class="remember"><input id="remember" type="checkbox" checked /> Manter conectado</label><button id="forgot-password" type="button" class="text-action">Esqueci minha senha</button></div>
+        <p id="auth-message" class="auth-message" role="status" aria-live="polite" hidden></p>
+        <button id="submit-button" class="button button-primary auth-submit" type="submit">Entrar</button>
+      </form>
+      <div class="auth-divider"><span>ou continue com</span></div><div class="social-options"><button class="social-button" type="button" disabled><b class="google-mark">G</b> Google</button><button class="social-button" type="button" disabled><b class="microsoft-mark">▪</b> Microsoft</button></div>
+      <p class="auth-switch"><span id="switch-copy">Não possui uma conta?</span> <button id="switch-mode" class="text-action" type="button">Cadastre-se</button></p>
+    </section>
+    <aside class="auth-preview" aria-label="Prévia animada da plataforma">
+      <h2>Do feedback às decisões acadêmicas</h2><p>Acompanhe avaliações, resultados por eixo e relatórios em um só lugar.</p>
+      <div class="auth-preview-card"><div class="preview-card-head"><strong>Avaliação semestral</strong><span>1 de 3 eixos</span></div><small>Curso</small><b>Engenharia de Telecomunicações</b><hr><small>Semestre</small><b>2026.1</b><div class="preview-progress"><i></i></div></div>
+      <div class="auth-preview-points"><span>Respostas organizadas por eixo</span><span>Exportação em PDF ou CSV</span></div>
+    </aside>
+  </main>
+  <footer class="auth-footer"><span>© <span id="year"></span> Evalytics</span><span>Avaliação institucional orientada por dados.</span></footer>
+</body>
+</html>

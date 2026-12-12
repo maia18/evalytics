@@ -1,0 +1,2 @@
+.closing-compact{background:#151120;border-block:1px solid #292238;color:#f6f3fc}.closing-compact .closing-inner{min-height:130px;padding-block:26px;align-items:center}.closing-compact .eyebrow{color:#aaa1bf;font-size:9px;letter-spacing:1.3px}.closing-compact h2{font:700 22px Arial,sans-serif;letter-spacing:-.35px;color:#f6f3fc;margin:10px 0 0}.closing-compact .button{min-height:42px}
+@media(max-width:700px){.closing-compact .closing-inner{min-height:0;align-items:flex-start;gap:18px;padding-block:24px}.closing-compact h2{font-size:19px}}

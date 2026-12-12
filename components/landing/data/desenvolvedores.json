@@ -1,8 +1,9 @@
 [
   {
-    "nome": "Nelson Kaue Barroso Maia",
+    "nome": "Nelson Kauê Barroso Maia",
     "funcao": "Front-end",
     "github": "https://github.com/maia18",
+    "linkedin": "https://www.linkedin.com/in/nelson-kauê-b59290263",
     "ordem": 1,
     "ativo": true
   },
@@ -10,6 +11,7 @@
     "nome": "Denilson da Silva Pereira",
     "funcao": "Back-end",
     "github": "https://github.com/denilson011",
+    "linkedin": "...",
     "ordem": 2,
     "ativo": true
   }

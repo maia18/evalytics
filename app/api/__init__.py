@@ -10,6 +10,7 @@ from fastapi import FastAPI
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from database.indicadores import INDICADORES
+from database.services.firebase_keys import FIREBASE_API_KEY
 
 from .routes.evaluations import router as evaluations_router
 from .routes.evidence import router as evidence_router
@@ -43,7 +44,7 @@ app.mount(
 @app.get("/", include_in_schema=False)
 def landing_page():
     """Serve a interface web pública durante a migração gradual do Flet."""
-    return FileResponse(WEB_DIR / "index.html")
+    return FileResponse(WEB_DIR / "index.html", headers={"Cache-Control": "no-store"})
 
 
 @app.get("/favicon.ico", include_in_schema=False)
@@ -66,12 +67,32 @@ def favicon_png():
 
 @app.get("/indicadores", include_in_schema=False)
 def indicadores_page():
-    return FileResponse(WEB_DIR / "indicadores.html")
+    return FileResponse(WEB_DIR / "indicadores.html", headers={"Cache-Control": "no-store"})
 
 
 @app.get("/desenvolvedores", include_in_schema=False)
 def developers_page():
-    return FileResponse(WEB_DIR / "desenvolvedores.html")
+    return FileResponse(WEB_DIR / "desenvolvedores.html", headers={"Cache-Control": "no-store"})
+
+
+@app.get("/login", include_in_schema=False)
+def login_page():
+    return FileResponse(WEB_DIR / "login.html", headers={"Cache-Control": "no-store"})
+
+
+@app.get("/cadastro", include_in_schema=False)
+def signup_page():
+    return FileResponse(WEB_DIR / "login.html", headers={"Cache-Control": "no-store"})
+
+
+@app.get("/inicio", include_in_schema=False)
+def home_page():
+    return FileResponse(WEB_DIR / "inicio.html", headers={"Cache-Control": "no-store"})
+
+
+@app.get("/api/firebase-config", include_in_schema=False)
+def firebase_web_config():
+    return {"apiKey": FIREBASE_API_KEY}
 
 
 @app.get("/api/catalogo-indicadores", include_in_schema=False)

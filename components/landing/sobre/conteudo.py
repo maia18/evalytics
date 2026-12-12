@@ -56,7 +56,7 @@ def criar_sobre_conteudo() -> ft.Column:
                     ),
                 ),
                 content=ft.Text(
-                    "Da avaliação à melhoria contínua.",
+                    "Melhoria contínua.",
                     size=17,
                     weight=ft.FontWeight.BOLD,
                     color=COR_PRIMARIA,
