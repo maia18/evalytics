@@ -14,7 +14,7 @@ def criar_cabecalho(cor_texto_titulo: str, cor_texto_secundario: str) -> ft.Colu
                 text_align=ft.TextAlign.CENTER,
             ),
             ft.Text(
-                "Acesse o Evalytics para gerenciar as avaliações institucionais.",
+                "Entre na sua conta para continuar",
                 size=13,
                 color=cor_texto_secundario, 
                 text_align=ft.TextAlign.CENTER

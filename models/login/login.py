@@ -254,7 +254,7 @@ def ViewLogin(page: ft.Page, mudar_tela: Callable[[str], None]) -> ft.View:
         cabecalho.controls[1].value = (
             "Preencha seus dados para criar uma conta."
             if em_cadastro
-            else "Acesse o Evalytics para gerenciar as avaliações institucionais."
+            else "Entre na sua conta para continuar."
         )
         texto_cadastro.value = "Já possui uma conta?" if em_cadastro else "Não possui uma conta?"
         btn_cadastro.content = "Fazer login" if em_cadastro else "Cadastre-se"

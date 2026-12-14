@@ -88,6 +88,11 @@ if __name__ == "__main__":
         import uvicorn
 
         url = f"http://{args.host}:{args.port}/"
-        logger.info("Iniciando a versão web em %s", url)
         threading.Timer(1.0, webbrowser.open, args=(url,)).start()
-        uvicorn.run("app.api:app", host=args.host, port=args.port)
+        uvicorn.run(
+            "app.api:app",
+            host=args.host,
+            port=args.port,
+            log_level="warning",
+            access_log=False,
+        )

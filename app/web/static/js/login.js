@@ -1,8 +1,10 @@
 const form = document.querySelector('#auth-form');
-const nameField = document.querySelector('#name-field');
+const signupFields = document.querySelector('#signup-fields');
+const loginEmail = document.querySelector('#email-login');
+const confirmField = document.querySelector('#confirm-password-field');
+const termsField = document.querySelector('#terms-field');
 const loginOptions = document.querySelector('#login-options');
 const title = document.querySelector('#auth-title');
-const subtitle = document.querySelector('.auth-subtitle');
 const submit = document.querySelector('#submit-button');
 const message = document.querySelector('#auth-message');
 const switchCopy = document.querySelector('#switch-copy');
@@ -19,13 +21,24 @@ async function loadConfig() {
 }
 
 function renderMode() {
-  nameField.hidden = !isSignup;
+  signupFields.hidden = !isSignup;
+  document.querySelector('#login-email-field').hidden = isSignup;
+  confirmField.hidden = !isSignup;
+  termsField.hidden = !isSignup;
   loginOptions.hidden = isSignup;
+  document.querySelector('.auth-divider').hidden = false;
+  document.querySelector('.social-options').hidden = false;
+  document.querySelector('.auth-divider span').textContent = isSignup ? 'ou cadastre-se com' : 'ou continue com';
+  document.querySelector('.google-mark').nextSibling.textContent = ' Google';
+  document.querySelector('.microsoft-mark').nextSibling.textContent = ' Microsoft';
+  document.querySelector('#forgot-password').hidden = isSignup;
+  document.querySelector('#password-confirm').required = isSignup;
+  document.querySelector('#terms').required = isSignup;
   document.querySelector('#password').autocomplete = isSignup ? 'new-password' : 'current-password';
-  title.textContent = isSignup ? 'Criar sua conta no Evalytics' : 'Bem-vindo de volta';
-  subtitle.textContent = isSignup ? 'Preencha seus dados para criar uma conta.' : 'Acesse o Evalytics para gerenciar as avaliações institucionais.';
+  title.textContent = isSignup ? 'Bem-vindo' : 'Bem-vindo';
+  document.querySelector('.auth-subtitle').textContent = isSignup ? 'Crie sua conta preenchendo os dados abaixo' : 'Entre na sua conta para continuar';
   submit.textContent = isSignup ? 'Criar conta' : 'Entrar';
-  switchCopy.textContent = isSignup ? 'Já possui uma conta?' : 'Ainda não tem uma conta?';
+  switchCopy.textContent = isSignup ? 'Já possui uma conta?' : 'Ainda não possui uma conta?';
   switchMode.textContent = isSignup ? 'Fazer login' : 'Cadastre-se';
   history.replaceState({}, '', isSignup ? '/cadastro' : '/login');
 }
@@ -61,10 +74,12 @@ async function firebaseRequest(method, body) {
 async function handleSubmit(event) {
   event.preventDefault();
   message.hidden = true;
-  const email = document.querySelector('#email').value.trim();
+  const email = (isSignup ? document.querySelector('#email') : loginEmail).value.trim();
   const password = document.querySelector('#password').value;
   const displayName = document.querySelector('#name').value.trim();
-  if (isSignup && !displayName) return showMessage('Informe seu nome completo.');
+  if (isSignup && (!displayName || !document.querySelector('#company').value.trim() || !document.querySelector('#sector').value || !document.querySelector('#cnpj').value.trim() || !document.querySelector('#phone').value.trim())) return showMessage('Preencha os dados da instituição e do responsável.');
+  if (isSignup && password !== document.querySelector('#password-confirm').value) return showMessage('As senhas não coincidem.');
+  if (isSignup && !document.querySelector('#terms').checked) return showMessage('Aceite os termos para criar a conta.');
   if (!email || !password) return showMessage('Informe o e-mail e a senha.');
   submit.disabled = true;
   submit.textContent = isSignup ? 'Criando conta…' : 'Entrando…';
@@ -85,7 +100,7 @@ async function handleSubmit(event) {
     const session = { idToken: data.idToken, refreshToken: data.refreshToken, email: data.email, displayName: data.displayName || displayName, expiresAt: Date.now() + Number(data.expiresIn || 3600) * 1000 };
     const storage = document.querySelector('#remember').checked ? localStorage : sessionStorage;
     storage.setItem('evalytics.session', JSON.stringify(session));
-    showMessage(isSignup ? 'Conta criada com sucesso. A área de trabalho web está sendo migrada; sua sessão ficou salva neste navegador.' : 'Login realizado. A área de trabalho web está sendo migrada; sua sessão ficou salva neste navegador.', 'success');
+    message.hidden = true;
   } catch (error) {
     showMessage(error.message || 'Falha de conexão. Verifique sua internet e tente novamente.');
   } finally {
@@ -96,7 +111,7 @@ async function handleSubmit(event) {
 
 async function resetPassword() {
   message.hidden = true;
-  const email = document.querySelector('#email').value.trim();
+  const email = loginEmail.value.trim();
   if (!email) return showMessage('Informe seu e-mail para receber o link de redefinição.');
   try {
     if (!apiKey) await loadConfig();
